@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Course Santé – Bayssan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --green: #00c896;
+  --green-dark: #00a07a;
+  --bg: #0e1a14;
+  --card: #162318;
+  --card2: #1e2f22;
+  --text: #e8f5ee;
+  --muted: #6b8f72;
+  --border: #2a4030;
+  --yellow: #ffd166;
+  --red: #ef4565;
+  --blue: #3da9fc;
+  --purple: #9b72cf;
+  --orange: #ff8c42;
+  --white: #ffffff;
+  --r: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* ── ÉCRAN ACCUEIL ── */
+#screen-home {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 24px; text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #1a4030 0%, var(--bg) 70%);
+}
+
+.logo-wrap {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), #00856a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; margin-bottom: 24px;
+  box-shadow: 0 0 60px rgba(0,200,150,0.4);
+  animation: pulse-logo 3s ease-in-out infinite;
+}
+@keyframes pulse-logo {
+  0%,100%{box-shadow:0 0 40px rgba(0,200,150,0.3);}
+  50%{box-shadow:0 0 80px rgba(0,200,150,0.6);}
+}
+
+.app-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px; font-weight: 700; color: var(--white);
+  line-height: 1.1; margin-bottom: 8px;
+}
+.app-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+.team-input-wrap {
+  width: 100%; max-width: 380px; margin-bottom: 20px;
+}
+.team-input-wrap label {
+  display: block; font-size: 12px; font-weight: 700; color: var(--green);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+}
+.team-input-wrap input {
+  width: 100%; padding: 14px 18px; border-radius: 12px;
+  background: var(--card2); border: 2px solid var(--border);
+  color: var(--white); font-family: 'Nunito', sans-serif; font-size: 18px;
+  outline: none; transition: border-color .2s;
+}
+.team-input-wrap input:focus { border-color: var(--green); }
+
+.class-select {
+  display: flex; gap: 10px; margin-bottom: 32px;
+}
+.cls-btn {
+  flex: 1; padding: 12px; border-radius: 10px;
+  background: var(--card2); border: 2px solid var(--border);
+  color: var(--muted); font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer; transition: all .2s;
+}
+.cls-btn.active { background: var(--green); border-color: var(--green); color: var(--bg); }
+
+.btn-start {
+  width: 100%; max-width: 380px; padding: 18px;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border: none; border-radius: var(--r); color: var(--bg);
+  font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700;
+  cursor: pointer; transition: transform .1s, box-shadow .2s;
+  box-shadow: 0 8px 32px rgba(0,200,150,0.35);
+}
+.btn-start:active { transform: scale(0.97); }
+
+.info-chips {
+  display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; justify-content: center;
+}
+.chip {
+  padding: 6px 14px; border-radius: 20px; background: var(--card2);
+  border: 1px solid var(--border); font-size: 12px; color: var(--muted);
+}
+
+/* ── ÉCRAN BALISE ── */
+#screen-balise { display: none; min-height: 100vh; }
+
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; background: var(--card);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
+}
+.top-bar-left { display: flex; align-items: center; gap: 10px; }
+.score-badge {
+  background: var(--green); color: var(--bg); padding: 4px 12px;
+  border-radius: 20px; font-weight: 900; font-size: 16px;
+}
+.timer-badge {
+  background: var(--card2); border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 14px;
+  font-family: 'Space Grotesk', monospace;
+}
+.timer-badge.warning { color: var(--yellow); border-color: var(--yellow); }
+.timer-badge.danger  { color: var(--red);    border-color: var(--red);    animation: blink .5s infinite; }
+@keyframes blink { 50%{opacity:.4;} }
+
+.balise-counter { font-size: 13px; color: var(--muted); }
+
+/* ── AVATAR DOIGT NUMÉRIQUE ── */
+.avatar-wrap {
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 20px 20px 0; gap: 16px;
+}
+
+.avatar-body {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, #00c896, #0095b3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(0,200,150,0.4);
+  animation: avatar-float 3s ease-in-out infinite;
+  position: relative;
+}
+@keyframes avatar-float {
+  0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}
+}
+.avatar-name {
+  font-size: 10px; font-weight: 700; color: var(--green);
+  text-align: center; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase;
+}
+
+.speech-bubble {
+  background: var(--card2); border: 2px solid var(--green);
+  border-radius: 16px 16px 16px 4px; padding: 14px 16px;
+  max-width: 260px; font-size: 14px; line-height: 1.5; color: var(--text);
+  position: relative; animation: bubble-in .3s ease-out;
+}
+@keyframes bubble-in {
+  from{opacity:0;transform:translateX(-10px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+/* ── CARTE BALISE ── */
+.balise-card {
+  margin: 16px; border-radius: var(--r);
+  overflow: hidden; background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.balise-header {
+  padding: 16px 20px; display: flex; align-items: center; gap: 14px;
+}
+.balise-num {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;
+  flex-shrink: 0;
+}
+.balise-theme { font-size: 18px; font-weight: 900; line-height: 1.2; }
+.balise-pts { font-size: 12px; font-weight: 700; opacity: .7; margin-top: 2px; }
+
+/* ── SECTIONS ── */
+.section {
+  margin: 0 16px 12px; border-radius: 14px; padding: 16px; overflow: hidden;
+}
+.section-title {
+  font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.section-body { font-size: 15px; line-height: 1.65; }
+
+.section-savoir  { background: rgba(0,200,150,.08); border: 1px solid rgba(0,200,150,.2); }
+.section-savoir .section-title  { color: var(--green); }
+
+.section-defi    { background: rgba(255,209,102,.07); border: 1px solid rgba(255,209,102,.2); }
+.section-defi .section-title    { color: var(--yellow); }
+
+/* ── QCM ── */
+.qcm-wrap { margin: 0 16px 16px; }
+.qcm-question {
+  font-size: 16px; font-weight: 700; margin-bottom: 14px; line-height: 1.4;
+  padding: 14px; background: var(--card2); border-radius: 12px;
+}
+.qcm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qcm-btn {
+  padding: 14px 12px; border-radius: 12px; border: 2px solid var(--border);
+  background: var(--card2); color: var(--text); font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s;
+  text-align: center; line-height: 1.3;
+}
+.qcm-btn:active { transform: scale(0.96); }
+.qcm-btn.correct { background: rgba(0,200,150,.2); border-color: var(--green); color: var(--green); }
+.qcm-btn.wrong   { background: rgba(239,69,101,.15); border-color: var(--red); color: var(--red); }
+.qcm-btn:disabled { cursor: default; }
+
+/* ── VALIDATION DOIGT NUMÉRIQUE ── */
+.si-panel {
+  margin: 0 16px 16px; border-radius: 14px; padding: 20px;
+  background: rgba(61,169,252,.08); border: 2px solid rgba(61,169,252,.25);
+  text-align: center; display: none;
+}
+.si-panel.show { display: block; animation: slide-up .3s ease-out; }
+
+.si-title { color: var(--blue); font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+
+.si-finger-btn {
+  width: 100%; padding: 24px 20px;
+  background: linear-gradient(135deg, #1a4a6e, #0e2a40);
+  border: 3px solid var(--blue); border-radius: 16px;
+  color: var(--white); font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  transition: all .15s;
+}
+.si-finger-btn:active { transform: scale(0.96); background: linear-gradient(135deg, #0e2a40, #061520); }
+.si-finger-btn .finger-icon {
+  font-size: 38px; animation: finger-pulse 1.5s ease-in-out infinite;
+}
+@keyframes finger-pulse {
+  0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.18) translateY(-3px);}
+}
+
+.si-validated {
+  display: none; text-align: center;
+}
+.si-validated.show { display: block; animation: pop-in .4s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes pop-in { from{opacity:0;transform:scale(0.5);} to{opacity:1;transform:scale(1);} }
+.validated-icon { font-size: 64px; margin-bottom: 8px; }
+.validated-pts { font-size: 22px; font-weight: 900; color: var(--green); }
+
+/* ── BTN SUIVANT ── */
+.btn-next {
+  display: none; width: calc(100% - 32px); margin: 0 16px 24px;
+  padding: 18px; background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border: none; border-radius: var(--r); color: var(--bg);
+  font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 8px 24px rgba(0,200,150,0.3);
+}
+.btn-next.show { display: block; animation: slide-up .3s ease-out; }
+.btn-next:active { transform: scale(0.98); }
+
+/* ── ÉCRAN SAISIE BALISE ── */
+#screen-saisie {
+  display: none; min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 30%, #1a3a5c 0%, var(--bg) 60%);
+  padding: 40px 24px; text-align: center;
+}
+#screen-saisie h2 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+#screen-saisie p  { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+.num-display {
+  font-family: 'Space Grotesk', monospace; font-size: 52px; font-weight: 700;
+  color: var(--blue); letter-spacing: 12px; min-height: 70px;
+  background: var(--card2); border-radius: 14px; padding: 14px 20px;
+  margin-bottom: 20px; border: 2px solid var(--border);
+}
+
+.numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 0 auto 20px; }
+.num-key {
+  padding: 18px; border-radius: 14px; background: var(--card2);
+  border: 2px solid var(--border); color: var(--white);
+  font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;
+  cursor: pointer; transition: all .1s;
+}
+.num-key:active { background: var(--blue); border-color: var(--blue); color: var(--bg); transform: scale(0.94); }
+.num-key.del { color: var(--red); font-size: 18px; }
+.num-key.ok  { color: var(--green); font-size: 16px; background: rgba(0,200,150,.1); border-color: rgba(0,200,150,.3); }
+
+/* ── ÉCRAN FIN ── */
+#screen-fin {
+  display: none; min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 20%, #1a4030 0%, var(--bg) 60%);
+  padding: 40px 24px; text-align: center;
+}
+.podium-icon { font-size: 80px; animation: trophy-spin 2s ease-in-out; }
+@keyframes trophy-spin {
+  0%{transform:rotate(-15deg) scale(0.5);opacity:0;}
+  60%{transform:rotate(5deg) scale(1.1);}
+  100%{transform:rotate(0) scale(1);opacity:1;}
+}
+.final-score {
+  font-family: 'Space Grotesk', sans-serif; font-size: 72px; font-weight: 700;
+  color: var(--green); line-height: 1; margin: 16px 0 4px;
+}
+.final-label { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+.results-table { width: 100%; border-collapse: collapse; margin: 20px 0; text-align: left; }
+.results-table th {
+  background: var(--card2); padding: 10px 12px; font-size: 11px;
+  font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+}
+.results-table td { padding: 10px 12px; border-top: 1px solid var(--border); font-size: 14px; }
+.results-table tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+
+.urgence-box {
+  background: rgba(239,69,101,.1); border: 1px solid rgba(239,69,101,.3);
+  border-radius: 12px; padding: 14px; margin: 16px 0; text-align: left;
+}
+.urgence-box h4 { color: var(--red); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.urgence-box p  { font-size: 13px; line-height: 1.7; }
+
+.btn-restart {
+  width: 100%; padding: 16px; margin-top: 16px;
+  background: var(--card2); border: 2px solid var(--border);
+  border-radius: var(--r); color: var(--text);
+  font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ ÉCRAN ACCUEIL ════════ -->
+<div id="screen-home">
+  <div class="logo-wrap">☝️</div>
+  <div class="app-title">SPORT'IDENT<br>COURSE SANTÉ</div>
+  <div class="app-subtitle">Domaine de Bayssan · 18 balises · 30 min</div>
+
+  <div class="team-input-wrap">
+    <label>Nom de l'équipe</label>
+    <input type="text" id="team-name" placeholder="Ex : Les Aigles" maxlength="20">
+  </div>
+
+  <div class="team-input-wrap">
+    <label>Classe</label>
+    <div class="class-select">
+      <button class="cls-btn active" data-cls="3ème" onclick="selectClass(this)">3ème</button>
+      <button class="cls-btn" data-cls="2nde" onclick="selectClass(this)">2nde</button>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startCourse()">
+    ☝️ &nbsp;POINTER LA PREMIÈRE BALISE
+  </button>
+
+  <div class="info-chips">
+    <span class="chip">⏱ 30 minutes</span>
+    <span class="chip">🎯 18 balises</span>
+    <span class="chip">📱 Validation digitale</span>
+    <span class="chip">💊 Santé & prévention</span>
+  </div>
+</div>
+
+<!-- ════════ ÉCRAN SAISIE N° BALISE ════════ -->
+<div id="screen-saisie">
+  <h2>☝️ Quelle balise ?</h2>
+  <p>Saisis le numéro de la balise que tu viens d'atteindre</p>
+  <div class="num-display" id="num-display">__</div>
+  <div class="numpad">
+    <button class="num-key" onclick="numKey('1')">1</button>
+    <button class="num-key" onclick="numKey('2')">2</button>
+    <button class="num-key" onclick="numKey('3')">3</button>
+    <button class="num-key" onclick="numKey('4')">4</button>
+    <button class="num-key" onclick="numKey('5')">5</button>
+    <button class="num-key" onclick="numKey('6')">6</button>
+    <button class="num-key" onclick="numKey('7')">7</button>
+    <button class="num-key" onclick="numKey('8')">8</button>
+    <button class="num-key" onclick="numKey('9')">9</button>
+    <button class="num-key del" onclick="numKey('del')">⌫</button>
+    <button class="num-key" onclick="numKey('0')">0</button>
+    <button class="num-key ok" onclick="numKey('ok')">OK ✓</button>
+  </div>
+  <p id="saisie-error" style="color:var(--red);font-size:13px;min-height:20px;"></p>
+</div>
+
+<!-- ════════ ÉCRAN BALISE ════════ -->
+<div id="screen-balise">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="score-badge" id="score-display">? pts</span>
+      <span class="balise-counter" id="balise-counter">
+        <span id="visited-count">0</span> pointées · <span id="remaining-count" style="color:var(--yellow);font-weight:900;">18 restantes</span>
+      </span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="timer-badge" id="timer-display">30:00</span>
+    </div>
+  </div>
+
+  <!-- Avatar -->
+  <div class="avatar-wrap">
+    <div>
+      <div class="avatar-body" id="avatar-emoji">☝️</div>
+      <div class="avatar-name">SPORT'ID</div>
+    </div>
+    <div class="speech-bubble" id="avatar-speech">
+      Bienvenue ! Lis bien le message santé, réponds à la question, puis valide ton passage ! 💪
+    </div>
+  </div>
+
+  <!-- Header balise -->
+  <div class="balise-card" id="balise-card">
+    <div class="balise-header">
+      <div class="balise-num" id="b-num">45</div>
+      <div>
+        <div class="balise-theme" id="b-theme">Activité physique</div>
+        <div class="balise-pts" id="b-pts">10 pts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Le saviez-vous -->
+  <div class="section section-savoir">
+    <div class="section-title">📋 Le saviez-vous ?</div>
+    <div class="section-body" id="b-savoir"></div>
+  </div>
+
+  <!-- Défi physique -->
+  <div class="section section-defi" id="defi-section">
+    <div class="section-title">🎯 Ton défi</div>
+    <div class="section-body" id="b-defi"></div>
+  </div>
+
+  <!-- QCM -->
+  <div class="qcm-wrap">
+    <div class="qcm-question" id="qcm-question"></div>
+    <div class="qcm-options" id="qcm-options"></div>
+  </div>
+
+  <!-- Validation doigt numérique -->
+  <div class="si-panel" id="si-panel">
+    <div class="si-title">☝️ Valide ton passage</div>
+    <button class="si-finger-btn" id="si-btn" onclick="validatePassage()">
+      <span class="finger-icon">👆</span>
+      <span>VALIDE ET ENREGISTRE<br><small style="font-size:12px;opacity:.7">avec ton doigt numérique</small></span>
+    </button>
+    <div class="si-validated" id="si-validated">
+      <div class="validated-icon">✅</div>
+      <div style="font-size:15px;color:var(--muted);margin-bottom:6px;">Balise enregistrée !</div>
+      <div class="validated-pts" id="validated-pts">+10 pts</div>
+      <div id="validated-calcul" style="font-size:13px;color:var(--muted);margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- Bouton suivant -->
+  <button class="btn-next" id="btn-next" onclick="nextBalise()">
+    Aller à la prochaine balise →
+  </button>
+
+  <div style="height:40px;"></div>
+</div>
+
+<!-- ════════ ÉCRAN FIN ════════ -->
+<div id="screen-fin">
+  <div class="podium-icon" id="podium-icon">🏆</div>
+  <div style="font-size:22px;font-weight:900;margin-bottom:4px;" id="fin-team"></div>
+  <div class="final-score" id="final-score">0</div>
+  <div class="final-label">points au total</div>
+
+  <div id="fin-penalty" style="color:var(--red);font-size:14px;margin-bottom:16px;display:none;"></div>
+
+  <table class="results-table" id="results-table">
+    <thead><tr>
+      <th>Balise</th><th>Thème santé</th><th>Pts gagnés</th><th>QCM</th>
+    </tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+
+  <div class="urgence-box">
+    <h4>📞 Numéros utiles</h4>
+    <p>
+      <strong>3114</strong> Prévention suicide (24h/24)<br>
+      <strong>119</strong> Enfance en danger<br>
+      <strong>0800 23 13 13</strong> Drogues Info Service (gratuit)<br>
+      <strong>15</strong> SAMU · <strong>17</strong> Police · <strong>18</strong> Pompiers
+    </p>
+  </div>
+
+  <button class="btn-restart" onclick="restart()">🔄 Nouvelle course</button>
+  <div style="height:32px;"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DONNÉES BALISES
+// ═══════════════════════════════════════════
+const BALISES = [
+  {num:45, theme:"🏃 Activité physique", pts:10,
+   savoir:"L'OMS recommande 60 min d'activité physique par jour pour les ados. Marcher, courir, nager ou danser : tout compte !",
+   defi:"Fais 10 squats ici même avant de repartir. C'est parti !",
+   question:"Combien de minutes d'activité physique par jour recommande l'OMS pour les ados ?",
+   options:["30 min","45 min","60 min","90 min"], correct:2,
+   speech:"Hey ! Tu as trouvé la balise 45 🎉 Lis le message, relève le défi, puis réponds à ma question !",
+   avatar:"🏃", color:"#4CAF50"},
+
+  {num:46, theme:"😴 Sommeil", pts:10,
+   savoir:"Un ado a besoin de 8 à 10h de sommeil par nuit. Le manque de sommeil affecte la mémoire, l'humeur et la concentration.",
+   defi:"Ferme les yeux 30 secondes ici et respire profondément. Ressens le calme.",
+   question:"Combien d'heures de sommeil un ado doit-il dormir chaque nuit ?",
+   options:["6h","7h","8 à 10h","12h"], correct:2,
+   speech:"Balise 46 ! 😴 Le sommeil c'est la récup de ton cerveau. Tu savais ça ?",
+   avatar:"😴", color:"#7B68EE"},
+
+  {num:47, theme:"📱 Écrans", pts:10,
+   savoir:"Passer plus de 3h/jour sur les écrans augmente le risque de dépression et de troubles du sommeil chez les ados.",
+   defi:"Reste 2 minutes sans regarder ton téléphone. Observe ton environnement naturel !",
+   question:"Au-delà de combien d'heures d'écran les risques de dépression augmentent-ils ?",
+   options:["1h","2h","3h","5h"], correct:2,
+   speech:"Balise 47 📱 Ironique de lire ça sur une tablette, non ? 😄 Mais c'est important !",
+   avatar:"📱", color:"#00BCD4"},
+
+  {num:48, theme:"🥗 Nutrition", pts:10,
+   savoir:"5 fruits et légumes par jour apportent les vitamines essentielles. Une canette de soda contient 35g de sucre !",
+   defi:"Cite 5 légumes de saison à voix haute avant de repartir. Allez !",
+   question:"Combien de fruits et légumes faut-il consommer par jour ?",
+   options:["2","3","5","8"], correct:2,
+   speech:"Balise 48 🥗 Tu es ce que tu manges ! Voyons ce que tu sais sur la nutrition…",
+   avatar:"🥗", color:"#FF9800"},
+
+  {num:49, theme:"🚬 Tabac", pts:20,
+   savoir:"La première cigarette peut créer une dépendance en quelques semaines. Fumer à 15 ans triple le risque de cancer du poumon.",
+   defi:"Retiens ta respiration 20 secondes. C'est ce que ressentent les poumons d'un fumeur à l'effort.",
+   question:"Combien de substances toxiques contient environ une cigarette ?",
+   options:["100","1 000","Plus de 7 000","500"], correct:2,
+   speech:"Balise 49 🚬 20 pts ! La question va te surprendre… bonne chance !",
+   avatar:"⚠️", color:"#F44336"},
+
+  {num:50, theme:"🍺 Alcool", pts:20,
+   savoir:"L'alcool est un poison pour le cerveau en développement. Avant 18 ans, même une petite quantité abîme les neurones définitivement.",
+   defi:"Calcule : si une bière contient 13g de sucre, combien en contiennent 3 bières ?",
+   question:"Avant quel âge l'alcool est-il particulièrement dangereux pour le cerveau ?",
+   options:["16 ans","18 ans","21 ans","25 ans"], correct:1,
+   speech:"Balise 50 🍺 Sujet sérieux mais important. Le cerveau n'est pas invincible !",
+   avatar:"🧠", color:"#FF5722"},
+
+  {num:51, theme:"🧠 Santé mentale", pts:20,
+   savoir:"1 ado sur 5 souffre d'anxiété ou de dépression. Parler à quelqu'un de confiance est le premier geste qui sauve.",
+   defi:"Inspire 4 secondes, retiens 4 secondes, expire 4 secondes. Répète 3 fois. Observe.",
+   question:"Quel est le numéro national de prévention du suicide, disponible 24h/24 ?",
+   options:["15","17","3114","119"], correct:2,
+   speech:"Balise 51 💚 La santé mentale c'est aussi important que la santé physique !",
+   avatar:"💚", color:"#9C27B0"},
+
+  {num:52, theme:"🤝 Consentement", pts:20,
+   savoir:"Le consentement doit être libre, éclairé et enthousiaste. 'Non' veut dire non. 'Peut-être' veut dire non. Le silence veut dire non.",
+   defi:"Retiens ce numéro : 119 (Enfance en danger). Il peut aider quelqu'un autour de toi.",
+   question:"Quel numéro appeler si un enfant ou ado est en danger ou maltraité ?",
+   options:["15","119","17","3114"], correct:1,
+   speech:"Balise 52 🤝 Connaître ses droits, c'est se protéger et protéger les autres.",
+   avatar:"🛡️", color:"#E91E63"},
+
+  {num:53, theme:"🌐 Réseaux sociaux", pts:20,
+   savoir:"80% des photos sur les réseaux sociaux sont retouchées ou filtrées. Se comparer à ces images fausse la perception de soi.",
+   defi:"Pense maintenant à 3 choses que tu aimes chez toi — physique ou caractère.",
+   question:"Quel pourcentage des photos sur les réseaux sont retouchées ou filtrées ?",
+   options:["20%","50%","80%","100%"], correct:2,
+   speech:"Balise 53 📸 Les réseaux, c'est pas toujours la réalité. Tu le savais ?",
+   avatar:"🤳", color:"#3F51B5"},
+
+  {num:54, theme:"🦷 Hygiène", pts:20,
+   savoir:"Se brosser les dents 2 minutes matin et soir prévient les caries mais aussi les maladies cardiaques ! Les bactéries buccales passent dans le sang.",
+   defi:"Mime le geste du brossage pendant 30 secondes en marchant vers la prochaine balise !",
+   question:"Combien de minutes doit durer un brossage de dents efficace ?",
+   options:["30 secondes","1 minute","2 minutes","5 minutes"], correct:2,
+   speech:"Balise 54 🦷 Surprise : les dents et le cœur sont connectés !",
+   avatar:"✨", color:"#00BCD4"},
+
+  {num:55, theme:"💊 Médicaments", pts:30,
+   savoir:"Prendre des médicaments sans prescription médicale est dangereux. Les anti-douleurs pris trop souvent peuvent créer une dépendance.",
+   defi:"Mémorise ce numéro : 0800 59 59 59 (Centre antipoison, gratuit). Il peut sauver une vie.",
+   question:"Quel numéro appeler en cas d'intoxication médicamenteuse ?",
+   options:["15","0800 59 59 59","18","114"], correct:1,
+   speech:"Balise 55 💊 30 pts ! Les médicaments mal utilisés peuvent faire très mal.",
+   avatar:"⚕️", color:"#607D8B"},
+
+  {num:56, theme:"☀️ Soleil & peau", pts:30,
+   savoir:"1 coup de soleil grave avant 18 ans double le risque de mélanome à l'âge adulte. La crème solaire doit être renouvelée toutes les 2h.",
+   defi:"Repère l'endroit le plus ombragé autour de toi. En été, c'est ton meilleur abri entre 12h et 16h.",
+   question:"Toutes les combien d'heures faut-il renouveler la crème solaire ?",
+   options:["Toutes les heures","Toutes les 2h","Toutes les 4h","1 fois par jour"], correct:1,
+   speech:"Balise 56 ☀️ Le soleil c'est la vie, mais ça brûle aussi la peau. Sois malin !",
+   avatar:"☀️", color:"#FFC107"},
+
+  {num:57, theme:"🌳 Nature & bien-être", pts:30,
+   savoir:"Passer 20 minutes dans la nature réduit le cortisol (l'hormone du stress) de 21%. Cet arbre est ton allié contre le stress !",
+   defi:"Pose ta main sur l'écorce de cet arbre. Ferme les yeux 30 secondes. Écoute. Respire.",
+   question:"De combien le taux de cortisol (stress) diminue-t-il après 20 min en nature ?",
+   options:["5%","10%","21%","50%"], correct:2,
+   speech:"Balise 57 🌳 Cet arbre de l'église te parle ! Écoute-le… littéralement.",
+   avatar:"🌿", color:"#4CAF50"},
+
+  {num:58, theme:"🫀 Cœur & cardio", pts:40,
+   savoir:"Le cœur d'un ado bat 60 à 100 fois par minute au repos. L'exercice régulier le rend plus puissant et réduit le risque d'infarctus.",
+   defi:"Cours 30 secondes sur place, puis prends ton pouls. Compte les battements pendant 10s et multiplie par 6.",
+   question:"Combien de fois le cœur d'un ado bat-il par minute au repos ?",
+   options:["30 à 50 fois","60 à 100 fois","120 à 150 fois","20 à 30 fois"], correct:1,
+   speech:"Balise 58 🫀 40 pts, tu es loin ! Ton cœur bat à tout allure… à quel rythme ?",
+   avatar:"❤️", color:"#F44336"},
+
+  {num:59, theme:"🧬 Génétique", pts:40,
+   savoir:"Avoir des antécédents familiaux de maladies ne condamne pas. Le mode de vie (alimentation, exercice, sommeil) compte pour 70% de ta santé.",
+   defi:"Liste mentalement 3 habitudes saines que tu pourrais adopter dès cette semaine.",
+   question:"Quelle part le mode de vie représente-t-il dans ta santé, face aux gènes ?",
+   options:["10%","30%","50%","70%"], correct:3,
+   speech:"Balise 59 🧬 40 pts encore ! Tes gènes ne font pas tout. Toi, tu peux agir !",
+   avatar:"🔬", color:"#9C27B0"},
+
+  {num:60, theme:"🍬 Sucre & addiction", pts:50,
+   savoir:"Le sucre active les mêmes circuits de récompense dans le cerveau que certaines drogues. Les aliments ultra-transformés sont conçus pour créer des envies.",
+   defi:"Lis l'étiquette d'un produit dans ton sac et repère combien il y a de sucre. Surpris ?",
+   question:"Quel organe le sucre stimule-t-il comme une substance addictive ?",
+   options:["Le foie","Le cœur","Le cerveau","Les muscles"], correct:2,
+   speech:"Balise 60 🍬 50 pts, tu grimpes ! Le sucre a un secret… à toi de le trouver !",
+   avatar:"🧠", color:"#E91E63"},
+
+  {num:61, theme:"🧪 Drogues", pts:50,
+   savoir:"Le cannabis affecte durablement la mémoire, la motivation et l'intelligence chez les cerveaux en développement. Le cerveau se développe jusqu'à 25 ans.",
+   defi:"Retiens ce numéro : 0800 23 13 13 (Drogues Info Service, gratuit et anonyme).",
+   question:"Jusqu'à quel âge le cerveau humain est-il encore en développement ?",
+   options:["18 ans","20 ans","25 ans","30 ans"], correct:2,
+   speech:"Balise 61 🧪 50 pts ! Tu es dans le circuit sportif, bravo ! Sujet délicat mais vital.",
+   avatar:"🛡️", color:"#FF5722"},
+
+  {num:62, theme:"💉 Vaccins", pts:50,
+   savoir:"Le vaccin HPV prévient 90% des cancers du col de l'utérus. Certains vaccins (tétanos, ROR) protègent toute la vie contre des maladies graves.",
+   defi:"Vérifie avec tes parents cette semaine que ton carnet de santé est à jour.",
+   question:"Quel pourcentage des cancers du col de l'utérus le vaccin HPV peut-il prévenir ?",
+   options:["30%","60%","90%","100%"], correct:2,
+   speech:"Balise 62 💉 La plus lointaine ! 50 pts ! Les vaccins, c'est de l'héroïsme préventif.",
+   avatar:"🏥", color:"#00BCD4"},
+];
+
+// ═══════════════════════════════════════════
+// ÉTAT APPLICATION
+// ═══════════════════════════════════════════
+let state = {
+  team: '', classe: '3ème',
+  score: 0, visited: {}, results: [],
+  timerInterval: null, startTime: null,
+  currentBalise: null, numBuffer: '',
+  qcmAnswered: false, siDone: false
+};
+
+function ptColor(pts) {
+  if(pts<=10) return '#4CAF50';
+  if(pts<=20) return '#2196F3';
+  if(pts<=30) return '#FF9800';
+  if(pts<=40) return '#F44336';
+  return '#9C27B0';
+}
+
+// ═══════════════════════════════════════════
+// DÉMARRAGE
+// ═══════════════════════════════════════════
+function selectClass(btn) {
+  document.querySelectorAll('.cls-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.classe = btn.dataset.cls;
+}
+
+function startCourse() {
+  state.team = document.getElementById('team-name').value.trim() || 'Équipe';
+  state.startTime = Date.now();
+  startTimer();
+  show('screen-saisie');
+}
+
+function startTimer() {
+  const dur = 30 * 60 * 1000;
+  state.timerInterval = setInterval(() => {
+    const elapsed = Date.now() - state.startTime;
+    const left = dur - elapsed;
+    const el = document.getElementById('timer-display');
+    if(left <= 0) {
+      el.textContent = '00:00';
+      el.className = 'timer-badge danger';
+      return;
+    }
+    const m = Math.floor(left/60000);
+    const s = Math.floor((left%60000)/1000);
+    el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(m < 5)       el.className = 'timer-badge danger';
+    else if(m < 15) el.className = 'timer-badge warning';
+    else            el.className = 'timer-badge';
+  }, 1000);
+}
+
+// ═══════════════════════════════════════════
+// SAISIE NUMÉRO BALISE
+// ═══════════════════════════════════════════
+function numKey(k) {
+  const err = document.getElementById('saisie-error');
+  err.textContent = '';
+  if(k === 'del') {
+    state.numBuffer = state.numBuffer.slice(0,-1);
+  } else if(k === 'ok') {
+    const n = parseInt(state.numBuffer);
+    if(isNaN(n)) { err.textContent = 'Saisis un numéro !'; return; }
+    if(n < 45 || n > 62) { err.textContent = 'Numéro entre 45 et 62 !'; state.numBuffer=''; updateDisplay(); return; }
+    const balise = BALISES.find(b => b.num === n);
+    if(!balise) { err.textContent = 'Balise introuvable !'; return; }
+    if(state.visited[n]) {
+      err.textContent = `Balise ${n} déjà pointée ! Cherches-en une autre.`;
+      state.numBuffer=''; updateDisplay(); return;
+    }
+    state.numBuffer = '';
+    updateDisplay();
+    showBalise(balise);
+    return;
+  } else {
+    if(state.numBuffer.length < 2) state.numBuffer += k;
+  }
+  updateDisplay();
+}
+
+function updateDisplay() {
+  document.getElementById('num-display').textContent =
+    state.numBuffer.padEnd(2,'_').split('').join(' ');
+}
+
+// ═══════════════════════════════════════════
+// AFFICHAGE BALISE
+// ═══════════════════════════════════════════
+function showBalise(b) {
+  state.currentBalise = b;
+  state.qcmAnswered = false;
+  state.qcmResult = null;
+  state.siDone = false;
+
+  // Update top bar
+  document.getElementById('score-display').textContent = '? pts';
+  const vc = Object.keys(state.visited).length;
+  const rc = 18 - vc;
+  document.getElementById('visited-count').textContent = vc;
+  document.getElementById('remaining-count').textContent =
+    rc > 0 ? `${rc} restante${rc > 1 ? 's' : ''}` : '🏁 toutes pointées !';
+
+  // Avatar
+  document.getElementById('avatar-emoji').textContent = b.avatar;
+  document.getElementById('avatar-speech').textContent = b.speech;
+
+  // Header
+  const numEl = document.getElementById('b-num');
+  numEl.textContent = b.num;
+  numEl.style.background = b.color;
+  numEl.style.color = '#fff';
+  document.getElementById('b-theme').textContent = b.theme;
+  document.getElementById('b-pts').textContent = b.pts + ' points';
+
+  // Savoir
+  document.getElementById('b-savoir').textContent = b.savoir;
+
+  // Défi
+  document.getElementById('b-defi').textContent = b.defi;
+
+  // QCM
+  document.getElementById('qcm-question').textContent = '❓ ' + b.question;
+  const optDiv = document.getElementById('qcm-options');
+  optDiv.innerHTML = '';
+  b.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'qcm-btn';
+    btn.textContent = opt;
+    btn.onclick = () => answerQCM(i, btn, b);
+    optDiv.appendChild(btn);
+  });
+
+  // Reset panels
+  document.getElementById('si-panel').classList.remove('show');
+  document.getElementById('si-btn').style.display = 'flex';
+  document.getElementById('si-validated').classList.remove('show');
+  document.getElementById('validated-pts').textContent = '';
+  document.getElementById('validated-pts').style.color = 'var(--green)';
+  document.getElementById('validated-calcul').innerHTML = '';
+  document.getElementById('btn-next').classList.remove('show');
+
+  show('screen-balise');
+}
+
+// ═══════════════════════════════════════════
+// QCM
+// ═══════════════════════════════════════════
+function answerQCM(idx, btn, b) {
+  if(state.qcmAnswered) return;
+  state.qcmAnswered = true;
+  const btns = document.querySelectorAll('.qcm-btn');
+  btns.forEach(b2 => { b2.disabled = true; });
+
+  if(idx === b.correct) {
+    btn.classList.add('correct');
+    state.qcmResult = true;   // ← résultat stocké dans le state
+    document.getElementById('avatar-emoji').textContent = '🎉';
+    document.getElementById('avatar-speech').textContent =
+      'Bravo, bonne réponse ! 🎉 Appuie sur le bouton pour valider ton passage.';
+  } else {
+    btn.classList.add('wrong');
+    btns[b.correct].classList.add('correct');
+    state.qcmResult = false;  // ← résultat stocké dans le state
+    document.getElementById('avatar-emoji').textContent = '😅';
+    document.getElementById('avatar-speech').textContent =
+      'Pas tout à fait ! La bonne réponse était : ' + b.options[b.correct] +
+      '. Appuie quand même sur le bouton pour valider.';
+  }
+
+  setTimeout(() => {
+    document.getElementById('si-panel').classList.add('show');
+    document.getElementById('si-panel').scrollIntoView({behavior:'smooth', block:'center'});
+  }, 600);
+}
+
+// ═══════════════════════════════════════════
+// VALIDATION DOIGT NUMÉRIQUE
+// ═══════════════════════════════════════════
+function validatePassage() {
+  if(state.siDone) return;
+  state.siDone = true;
+  const b = state.currentBalise;
+  const qcmCorrect = state.qcmResult === true;   // ← lecture du state, pas du DOM
+  const earned = qcmCorrect ? b.pts : Math.max(0, b.pts - 5);
+
+  document.getElementById('si-btn').style.display = 'none';
+
+  // Enregistrement
+  state.visited[b.num] = { pts: b.pts, correct: qcmCorrect, earned };
+  state.results.push({ num: b.num, theme: b.theme, pts: b.pts, correct: qcmCorrect, earned });
+
+  // Affichage du calcul immédiat
+  const ptsEl   = document.getElementById('validated-pts');
+  const calcEl  = document.getElementById('validated-calcul');
+
+  if(qcmCorrect) {
+    ptsEl.textContent  = `+${b.pts} pts`;
+    ptsEl.style.color  = 'var(--green)';
+    calcEl.innerHTML   = `✅ Bonne réponse → <strong style="color:var(--green)">+${b.pts} pts</strong> (score complet)`;
+    document.getElementById('avatar-emoji').textContent   = '✅';
+    document.getElementById('avatar-speech').textContent  =
+      `Bravo ! +${b.pts} pts remportés. Continue vite ! 💪`;
+  } else {
+    ptsEl.textContent  = `+${earned} pts`;
+    ptsEl.style.color  = 'var(--yellow)';
+    calcEl.innerHTML   =
+      `❌ Mauvaise réponse → <strong>${b.pts}</strong> − 5 = <strong style="color:var(--yellow)">+${earned} pts</strong>`;
+    document.getElementById('avatar-emoji').textContent   = '📝';
+    document.getElementById('avatar-speech').textContent  =
+      `Balise enregistrée. Mauvaise réponse : ${b.pts} − 5 = ${earned} pts. Continue !`;
+  }
+
+  // Mise à jour compteurs
+  const visitedCount   = Object.keys(state.visited).length;
+  const remainingCount = 18 - visitedCount;
+  document.getElementById('visited-count').textContent   = visitedCount;
+  document.getElementById('remaining-count').textContent =
+    remainingCount > 0 ? `${remainingCount} restante${remainingCount > 1 ? 's' : ''}` : '🏁 toutes pointées !';
+  document.getElementById('remaining-count').style.color =
+    remainingCount === 0 ? 'var(--green)' : remainingCount <= 5 ? 'var(--red)' : 'var(--yellow)';
+
+  document.getElementById('si-validated').classList.add('show');
+
+  setTimeout(() => {
+    const btnNext = document.getElementById('btn-next');
+    btnNext.textContent = remainingCount > 0
+      ? `Chercher la prochaine balise → (${remainingCount} restante${remainingCount > 1 ? 's' : ''})`
+      : '🏁 Terminer la course';
+    btnNext.classList.add('show');
+    btnNext.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 600);
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function nextBalise() {
+  const remaining = BALISES.filter(b => !state.visited[b.num]);
+  if(remaining.length === 0) {
+    endCourse();
+    return;
+  }
+  // Retour à la saisie
+  state.numBuffer = '';
+  updateDisplay();
+  document.getElementById('saisie-error').textContent = '';
+  show('screen-saisie');
+}
+
+function endCourse() {
+  clearInterval(state.timerInterval);
+  const elapsed = Math.floor((Date.now() - state.startTime) / 60000);
+
+  // Calcul du score selon règle QCM
+  let scoreBalises = 0;
+  state.results.forEach(r => {
+    r.earned = r.correct ? r.pts : Math.max(0, r.pts - 5);
+    scoreBalises += r.earned;
+  });
+
+  const penalty = Math.max(0, (elapsed - 30)) * 10;
+  const final = Math.max(0, scoreBalises - penalty);
+
+  document.getElementById('fin-team').textContent = state.team + ' · ' + state.classe;
+  document.getElementById('final-score').textContent = final;
+
+  // Détail score
+  const pd = document.getElementById('fin-penalty');
+  let details = `🎯 Score balises : ${scoreBalises} pts`;
+  if(penalty > 0) details += `  ·  ⏱ Retard : ${elapsed-30} min → −${penalty} pts`;
+  pd.textContent = details;
+  pd.style.display = 'block';
+  pd.style.color = penalty > 0 ? 'var(--red)' : 'var(--green)';
+
+  const icon = final >= 350 ? '🏆' : final >= 200 ? '🥈' : final >= 100 ? '🥉' : '🎖️';
+  document.getElementById('podium-icon').textContent = icon;
+
+  const tbody = document.getElementById('results-body');
+  tbody.innerHTML = '';
+  state.results.forEach(r => {
+    const tr = document.createElement('tr');
+    const earnedColor = r.correct ? 'var(--green)' : 'var(--yellow)';
+    const qcmLabel = r.correct
+      ? `<span style="color:var(--green)">✅ +${r.pts}</span>`
+      : `<span style="color:var(--yellow)">❌ +${r.pts}−5 = +${r.earned}</span>`;
+    tr.innerHTML = `
+      <td style="font-weight:700;color:${ptColor(r.pts)}">${r.num}</td>
+      <td style="font-size:11px">${r.theme}</td>
+      <td style="font-weight:700;color:${earnedColor}">${r.earned}</td>
+      <td style="font-size:12px">${qcmLabel}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  show('screen-fin');
+}
+
+function restart() {
+  clearInterval(state.timerInterval);
+  state = { team:'', classe:'3ème', score:0, visited:{}, results:[],
+    timerInterval:null, startTime:null, currentBalise:null,
+    numBuffer:'', qcmAnswered:false, qcmResult:null, siDone:false };
+  show('screen-home');
+}
+
+function show(id) {
+  ['screen-home','screen-saisie','screen-balise','screen-fin'].forEach(s => {
+    document.getElementById(s).style.display = 'none';
+  });
+  document.getElementById(id).style.display = 'block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
